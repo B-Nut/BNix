@@ -1,0 +1,4 @@
+.cache
+.config/Mullvad VPN/GPUCache
+
+portableISO
