@@ -9,7 +9,7 @@ let
         base = builtins.baseNameOf path;
       in
         base != "result"
-        && !(type == "directory" && base == "releases");
+        && !(type == "directory" && base == ".git");
   };
 
   copyBnixTools = pkgs.writeShellScript "copy-bnix-tools" ''
