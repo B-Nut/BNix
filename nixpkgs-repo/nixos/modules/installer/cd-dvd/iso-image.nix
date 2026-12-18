@@ -3,7 +3,6 @@
 # config.system.build.isoImage.
 {
   config,
-  modulesPath,
   lib,
   utils,
   pkgs,
@@ -34,7 +33,6 @@ let
     {
       cfg ? config,
       params ? [ ],
-      nameSuffix ? "",
     }:
     let
       menuConfig = {
@@ -45,7 +43,6 @@ let
           cfg.system.nixos.label
           cfg.isoImage.appendToMenuLabel
           (lib.optionalString (cfg.isoImage.configurationName != null) (" " + cfg.isoImage.configurationName))
-          nameSuffix
         ];
         params = "init=${cfg.system.build.toplevel}/init ${toString cfg.boot.kernelParams} ${toString params}";
         image = "/boot/${cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile}";
@@ -418,15 +415,7 @@ let
         # Menu entries
         #
 
-        ${buildMenuGrub2 {
-          params = [ "copytoram" ];
-          nameSuffix = " (copytoram)";
-        }}
-
-        ${buildMenuGrub2 {
-          nameSuffix = " (normal boot)";
-        }}
-
+        ${buildMenuGrub2 { }}
         submenu "Options" --class submenu --class hidpi {
           ${grubMenuCfg}
 
@@ -536,7 +525,7 @@ in
         "fileName"
       ];
     })
-    "${modulesPath}/image/file-options.nix"
+    ../../image/file-options.nix
   ];
 
   options = {
@@ -995,7 +984,7 @@ in
       lib.optionalString (config.isoImage.edition != "") "-${config.isoImage.edition}"
     }-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}";
     system.build.image = config.system.build.isoImage;
-    system.build.isoImage = pkgs.callPackage "${modulesPath}/../lib/make-iso9660-image.nix" (
+    system.build.isoImage = pkgs.callPackage ../../../lib/make-iso9660-image.nix (
       {
         inherit (config.isoImage) compressImage volumeID contents;
         isoName = "${config.image.baseName}.iso";

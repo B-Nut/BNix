@@ -14,8 +14,8 @@
   travelDataDecryptedName = "TravelData";
 in {
   imports = [
-    ./deployable-cd-base.nix
-    ./bnix-tools.nix
+    ./nixpkgs-repo/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+    ./bnix-tools/bnix-tools.nix
   ];
   config = lib.mkMerge [
     {

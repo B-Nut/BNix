@@ -1,0 +1,7 @@
+nixos/modules/installer/cd-dvd/iso-image.nix
+nixos/modules/profiles/installation-device.nix
+nixos/modules/installer/cd-dvd/installation-cd-base.nix
+/COPYING
+/README.md
+/nixos/COPYING
+/nixos/README.md

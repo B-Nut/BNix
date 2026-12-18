@@ -2,7 +2,6 @@
 # installation CD.
 {
   config,
-  modulesPath,
   lib,
   options,
   pkgs,
@@ -11,8 +10,10 @@
 {
   imports = [
     ./iso-image.nix
-    "${modulesPath}/profiles/base.nix"
-    ./deployment-device.nix
+
+    # Profiles of this basic installation CD.
+    ../../profiles/base.nix
+    ../../profiles/installation-device.nix
   ];
 
   hardware.enableAllHardware = true;
@@ -29,32 +30,28 @@
   # Add Memtest86+ to the CD.
   boot.loader.grub.memtest86.enable = true;
 
-  # Enable plymouth
-  boot.plymouth.enable = true;
+  # An installation media cannot tolerate a host config defined file
+  # system layout on a fresh machine, before it has been formatted.
+  swapDevices = lib.mkImageMediaOverride [ ];
+  fileSystems = lib.mkImageMediaOverride config.lib.isoFileSystems;
+  boot.initrd.luks.devices = lib.mkImageMediaOverride { };
 
-  services.xserver.enable = true;
-
-  # KDE complains if power management is disabled (to be precise, if
-  # there is no power management backend such as upower).
-  powerManagement.enable = true;
+  boot.postBootCommands = ''
+    for o in $(</proc/cmdline); do
+      case "$o" in
+        live.nixos.passwd=*)
+          set -- $(IFS==; echo $o)
+          echo "nixos:$2" | ${pkgs.shadow}/bin/chpasswd
+          ;;
+      esac
+    done
+  '';
 
   environment.defaultPackages = with pkgs; [
     rsync
-    # Include gparted for partitioning disks.
-    gparted
-
-    # Include some editors.
-    vim
-    nano
-
-    # Firefox for reading the manual.
-    firefox
-
-    mesa-demos
   ];
 
   programs.git.enable = lib.mkDefault true;
 
   system.stateVersion = lib.mkDefault lib.trivial.release;
 }
-

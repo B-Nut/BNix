@@ -3,7 +3,7 @@
 let
   bnixToolFiles = builtins.path {
     name = "bnix-tools";
-    path = ./.;
+    path = ../.;
     filter = path: type:
       let
         base = builtins.baseNameOf path;
@@ -32,7 +32,7 @@ let
         exit 1
       fi
 
-      script="$HOME/BNix/${script}"
+      script="$HOME/BNix/bnix-tools/${script}"
       if [[ ! -f "$script" ]]; then
         echo "BNix script not found: $script" >&2
         exit 1
