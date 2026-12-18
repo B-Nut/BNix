@@ -102,7 +102,7 @@ in {
         #obsidian
         nextcloud-client
         qpwgraph
-        gitg
+        gitui
         libreoffice
 
         # Gaming
