@@ -1,6 +1,7 @@
 # Provide a basic configuration for installation devices like CDs.
 {
   config,
+  modulesPath,
   pkgs,
   lib,
   ...
@@ -12,79 +13,20 @@ with lib;
   imports = [
     # Enable devices which are usually scanned, because we don't know the
     # target system.
-    ../installer/scan/detected.nix
-    ../installer/scan/not-detected.nix
+    "${modulesPath}/installer/scan/detected.nix"
+    "${modulesPath}/installer/scan/not-detected.nix"
 
     # Allow "nixos-rebuild" to work properly by providing
     # /etc/nixos/configuration.nix.
-    ./clone-config.nix
+    "${modulesPath}/profiles/clone-config.nix"
 
     # Include a copy of Nixpkgs so that nixos-install works out of
     # the box.
-    ../installer/cd-dvd/channel.nix
+    "${modulesPath}/installer/cd-dvd/channel.nix"
   ];
 
   config = {
     system.nixos.variant_id = lib.mkDefault "installer";
-
-    # Enable in installer, even if the minimal profile disables it.
-    documentation.enable = mkImageMediaOverride true;
-
-    # Show the manual.
-    documentation.nixos.enable = mkImageMediaOverride true;
-
-    # Use less privileged nixos user
-    users.users.nixos = {
-      isNormalUser = true;
-      extraGroups = [
-        "wheel"
-        "networkmanager"
-        "video"
-      ];
-      # Allow the graphical user to login without password
-      initialHashedPassword = "";
-    };
-
-    # Allow the user to log in as root without a password.
-    users.users.root.initialHashedPassword = "";
-
-    # Don't require sudo/root to `reboot` or `poweroff`.
-    security.polkit.enable = true;
-
-    # Allow passwordless sudo from nixos user
-    security.sudo = {
-      enable = mkDefault true;
-      wheelNeedsPassword = mkImageMediaOverride false;
-    };
-
-    # Automatically log in at the virtual consoles.
-    services.getty.autologinUser = "nixos";
-
-    # Some more help text.
-    services.getty.helpLine = ''
-      The "nixos" and "root" accounts have empty passwords.
-
-      To log in over ssh you must set a password for either "nixos" or "root"
-      with `passwd` (prefix with `sudo` for "root"), or add your public key to
-      /home/nixos/.ssh/authorized_keys or /root/.ssh/authorized_keys.
-
-      To set up a wireless connection, run `nmtui`.
-    ''
-    + optionalString config.services.xserver.enable ''
-
-      Type `sudo systemctl start display-manager' to
-      start the graphical user interface.
-    '';
-
-    # We run sshd by default. Login is only possible after adding a
-    # password via "passwd" or by adding a ssh key to ~/.ssh/authorized_keys.
-    # The latter one is particular useful if keys are manually added to
-    # installation device for head-less systems i.e. arm boards by manually
-    # mounting the storage in a different system.
-    services.openssh = {
-      enable = mkDefault true;
-      settings.PermitRootLogin = mkDefault "yes";
-    };
 
     # Provide networkmanager for easy network configuration.
     networking.networkmanager.enable = true;
@@ -129,9 +71,6 @@ with lib;
       [PStore]
       Unlink=no
     '';
-
-    # allow nix-copy to live system
-    nix.settings.trusted-users = [ "nixos" ];
 
     # Install less voices for speechd to save some space
     nixpkgs.overlays = [
