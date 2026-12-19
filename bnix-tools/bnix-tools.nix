@@ -45,6 +45,7 @@ let
   bnixCommands = [
     (mkBnixCommand "bnix-upgrade" "upgrade.sh")
     (mkBnixCommand "bnix-update" "update.sh")
+    (mkBnixCommand "bnix-update-verbatim" "update_verbatim.sh")
     (mkBnixCommand "bnix-build-iso" "buildIso.sh")
     (mkBnixCommand "bnix-write-iso" "iso2Device.sh")
     (mkBnixCommand "bnix-write-result" "result2Device.sh")
