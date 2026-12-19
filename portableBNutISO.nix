@@ -102,7 +102,6 @@ in {
         #obsidian
         nextcloud-client
         qpwgraph
-        gitui
         libreoffice
 
         # Gaming
@@ -138,12 +137,13 @@ in {
     # List packages installed in system profile. To search, run:
     # $ nix search wget
     environment.systemPackages = with pkgs; [
-      helix
       btop
+      helix
       git
+      gitui
       gnome-disk-utility
+      gparted
       inotify-tools
-    #  wget
     ];
 
   }

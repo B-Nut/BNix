@@ -99,7 +99,6 @@ in {
         keepassxc
         testdisk-qt
         qpwgraph
-        gitg
         libreoffice
 
         kdePackages.kcalc
@@ -124,7 +123,9 @@ in {
       btop
       vim
       git
+      gitui
       gnome-disk-utility
+      gparted
       inotify-tools
     ];
 
