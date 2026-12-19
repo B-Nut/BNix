@@ -122,6 +122,8 @@ in {
           user.name = "${username}";
           user.email = "${username}@${computerName}";
           core.editor = "hx"; # Helix editor default
+
+          pull.rebase = true;
         };
       };
 
