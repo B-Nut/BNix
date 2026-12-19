@@ -3,4 +3,4 @@ set -euo pipefail
 
 cd `dirname "$0"`
 ./buildIso.sh
-./verifyResult2Device.sh
+./result2Device.sh
