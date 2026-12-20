@@ -35,6 +35,7 @@ in {
     isoImage.prependToMenuLabel = "${computerName}-${installationName} - ";
     environment.variables = rec {
       PERSISTENCE_ID  = "${installationName}";
+      EDITOR = "hx"; # Something else defaults this to `nano`
     };
 
     # Brings you the current state of the BNix build scripts
@@ -99,7 +100,7 @@ in {
       packages = with pkgs; [
         keepassxc
         testdisk-qt
-        #obsidian
+        markdown-oxide # Replaces Obsidian(?)
         nextcloud-client
         qpwgraph
         libreoffice
@@ -127,11 +128,11 @@ in {
         };
       };
 
-      #gnupg.agent = {
-      #  enable = true;
-      #  pinentryPackage = pkgs.pinentry-gtk2;
+      gnupg.agent = {
+        enable = true;
+        pinentryPackage = pkgs.pinentry-gnome3;
       #  enableSSHSupport = true;
-      #};
+      };
     };
 
     #nixpkgs.config.allowUnfree = true;
