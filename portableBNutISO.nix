@@ -35,11 +35,25 @@ in {
     isoImage.prependToMenuLabel = "${computerName}-${installationName} - ";
     environment.variables = rec {
       PERSISTENCE_ID  = "${installationName}";
+      # Finds gpg key for de/encryption by it's "note"
+      GPG_SYNC_NOTE = "bnix-sync";
       EDITOR = "hx"; # Something else defaults this to `nano`
     };
 
     # Brings you the current state of the BNix build scripts
-    bnixTools.enable = true;
+    bnixTools = {
+      enable = true;
+      gpgSync = {
+        userdata = {
+          localPath = "$HOME/TravelData/persistence$PERSISTENCE_ID";
+          remotePath = "$HOME/Nextcloud/userdata";
+        };
+        notes = {
+          localPath = "$HOME/notes";
+          remotePath = "$HOME/Nextcloud/Notes";
+        };
+      };
+    };
 
     # allow nix-copy to live system
     nix.settings.trusted-users = [ "${username}" ];
